@@ -57,7 +57,7 @@ public class AnalysisService {
             EvidenceStatus status = matched.isEmpty() ? EvidenceStatus.NOT_FOUND_IN_PROFILE : matched.size() == requirementTerms.size() ? EvidenceStatus.FOUND : EvidenceStatus.PARTIAL;
             String evidence = matched.isEmpty() ? null : "Termos relacionados encontrados no perfil: " + String.join(", ", matched);
             requirements.save(new AnalysisRequirement(analysis.getId(), requirementText, status, evidence));
-            if (status != EvidenceStatus.FOUND) recommendations.save(new Recommendation(analysis.getId(), "Torne esta evidência mais clara", "Se essa experiência faz parte da sua trajetória, inclua um exemplo concreto no perfil ou currículo. Não adicione uma competência que você não possui."));
+            if (status != EvidenceStatus.FOUND) recommendations.save(new Recommendation(analysis.getId(), "Mostre o impacto desta experiência", "Troque a descrição genérica por uma realização: informe o que você fez, em qual contexto e qual resultado entregou."));
         }
         return new AnalysisResult(analysis, requirements.findAllByAnalysisId(analysis.getId()), recommendations.findAllByAnalysisId(analysis.getId()));
     }

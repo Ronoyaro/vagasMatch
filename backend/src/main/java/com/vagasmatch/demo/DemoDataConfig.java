@@ -69,7 +69,7 @@ public class DemoDataConfig {
             EvidenceStatus status = statuses[index];
             String evidence = status == EvidenceStatus.NOT_FOUND_IN_PROFILE ? null : "Evidência encontrada no perfil demonstrativo.";
             requirements.save(new AnalysisRequirement(analysis.getId(), descriptions[index], status, evidence));
-            if (status != EvidenceStatus.FOUND) recommendations.save(new Recommendation(analysis.getId(), "Torne esta evidência mais clara", "Inclua um exemplo concreto, resultado ou contexto que ajude a pessoa recrutadora a entender seu impacto."));
+            if (status != EvidenceStatus.FOUND) recommendations.save(new Recommendation(analysis.getId(), "Mostre o impacto desta experiência", "Troque a descrição genérica por uma realização: informe o que você fez, em qual contexto e qual resultado entregou."));
         }
     }
 }
