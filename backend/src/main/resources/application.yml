@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: vagasmatch-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/vagasmatch}
+    username: ${DATABASE_USERNAME:vagasmatch}
+    password: ${DATABASE_PASSWORD:vagasmatch}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  cors:
+    allowed-origin: ${APP_CORS_ALLOWED_ORIGIN:http://localhost:3000}
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: ${SESSION_COOKIE_SAMESITE:lax}
+
+logging:
+  level:
+    root: INFO
+    com.vagasmatch: INFO
